@@ -37,4 +37,21 @@ public class PlantCornerServices {
 	public Optional<User> findByIdUser(int id) {
 		return therepo.findById(id);
 	}
+	
+	public User updateUser(int id, User users) {
+		Optional<User> user=therepo.findById(id);
+		if (user.isPresent()) {
+			return therepo.save(users);
+		}
+		return null;
+	}
+	
+	public String deleteUser(int id) {
+		Optional<User> user= therepo.findById(id);
+		if (user.isPresent()) {
+			therepo.deleteById(id);
+			return "User Deleted";
+		}
+		return "User not found";
+	}
 }

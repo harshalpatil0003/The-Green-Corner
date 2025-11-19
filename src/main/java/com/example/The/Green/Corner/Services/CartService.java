@@ -1,14 +1,13 @@
 package com.example.The.Green.Corner.Services;
-
-import java.util.Optional;
-
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.mail.SimpleMailMessage;
 import org.springframework.stereotype.Service;
-
 import com.example.The.Green.Corner.Entity.Cart;
+import com.example.The.Green.Corner.Entity.Equipment;
 import com.example.The.Green.Corner.Entity.Plant;
 import com.example.The.Green.Corner.Entity.User;
 import com.example.The.Green.Corner.Repository.CartRepository;
+import com.example.The.Green.Corner.Repository.EquipmentRepository;
 import com.example.The.Green.Corner.Repository.PlantCornerRepository;
 
 @Service
@@ -20,6 +19,10 @@ public class CartService {
 	
 	@Autowired
 	private CartRepository cartRepository;
+	
+	@Autowired
+	private EquipmentRepository equipmentRepository;
+	
 	public Cart addPlantToCart(int plantId, int userId) {
 		User user=plantCornerRepository.findById(userId).get();
 		Plant plant=plantServices.findPlantById(plantId).get();
@@ -32,11 +35,23 @@ public class CartService {
 	
 	public Cart addEquipToCart(int EquipId, int userId) {
 		User user=plantCornerRepository.findById(userId).get();
-		Plant plant=plantServices.findPlantById(EquipId).get();
+		Equipment plant=equipmentRepository.findById(EquipId).get();
 		
 		Cart cart= user.getCart();
-//		cart.get.add(plant);
+		cart.getEquipments().add(plant);
 		
 		return cartRepository.save(cart);
 	}
+	
+	public String deleteCart(int cartId) {
+		if (cartRepository.existsById(cartId)) {
+			cartRepository.deleteById(cartId);
+			return "Cart deleted successfully";
+		}
+		return "Cart Not Found";
+	}
+	
+	
+	
+	
 }

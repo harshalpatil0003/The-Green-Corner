@@ -37,6 +37,11 @@ public class Cart {
 		this.plants = plants;
 	}
 
-	
-	
+	public List<Equipment> getEquipments() {
+		return equipments;
+	}
+
+	public void setEquipments(List<Equipment> equipments) {
+		this.equipments = equipments;
+	}
 }
